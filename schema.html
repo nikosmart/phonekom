@@ -1,0 +1,389 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>PHONEKOM — Schemat bazy danych</title>
+  <style>
+    :root {
+      --bg:     #EAEFEF;
+      --mid:    #BFC9D1;
+      --dark:   #25343F;
+      --accent: #FF9B51;
+      --white:  #ffffff;
+      --text:   #1c2b35;
+      --muted:  #6b8290;
+      --green:  #4caf7d;
+      --blue:   #4a90d9;
+      --red:    #e05c5c;
+    }
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: 'Segoe UI', system-ui, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      min-height: 100vh;
+      padding: 40px 24px;
+    }
+    .page-title {
+      text-align: center;
+      font-size: 1.5rem;
+      font-weight: 900;
+      color: var(--dark);
+      margin-bottom: 6px;
+      letter-spacing: 1px;
+    }
+    .page-sub {
+      text-align: center;
+      color: var(--muted);
+      font-size: .88rem;
+      margin-bottom: 52px;
+    }
+    .schema-wrap {
+      display: flex;
+      justify-content: center;
+      align-items: flex-start;
+      gap: 60px;
+      flex-wrap: wrap;
+      max-width: 860px;
+      margin: 0 auto;
+    }
+
+    /* TABLE CARD */
+    .db-table {
+      background: var(--white);
+      border-radius: 12px;
+      box-shadow: 0 6px 28px rgba(37,52,63,.13);
+      overflow: hidden;
+      min-width: 300px;
+    }
+    .db-table-header {
+      background: var(--dark);
+      color: var(--white);
+      padding: 14px 20px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .db-table-header .tbl-icon {
+      font-size: 1.1rem;
+    }
+    .db-table-header .tbl-name {
+      font-size: 1rem;
+      font-weight: 900;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+    }
+    .db-table-header .tbl-desc {
+      font-size: .75rem;
+      color: var(--mid);
+      margin-left: auto;
+    }
+
+    .db-rows { padding: 8px 0; }
+
+    .db-row {
+      display: grid;
+      grid-template-columns: 28px 1fr 90px 70px;
+      align-items: center;
+      gap: 8px;
+      padding: 8px 18px;
+      border-bottom: 1px solid var(--bg);
+      font-size: .82rem;
+      transition: background .15s;
+    }
+    .db-row:last-child { border-bottom: none; }
+    .db-row:hover { background: var(--bg); }
+
+    .row-icon { font-size: .85rem; text-align: center; }
+
+    .col-name {
+      font-weight: 700;
+      color: var(--dark);
+      font-family: 'Courier New', monospace;
+    }
+    .col-name.pk { color: var(--accent); }
+    .col-name.fk { color: var(--blue); }
+
+    .col-type {
+      font-family: 'Courier New', monospace;
+      font-size: .75rem;
+      color: var(--muted);
+    }
+
+    .col-tag {
+      display: inline-block;
+      padding: 2px 8px;
+      border-radius: 4px;
+      font-size: .7rem;
+      font-weight: 700;
+      text-align: center;
+    }
+    .tag-pk  { background: rgba(255,155,81,.15); color: var(--accent); }
+    .tag-fk  { background: rgba(74,144,217,.15); color: var(--blue); }
+    .tag-null { background: rgba(107,130,144,.12); color: var(--muted); }
+    .tag-req  { background: rgba(76,175,125,.15); color: var(--green); }
+    .tag-enum { background: rgba(37,52,63,.1); color: var(--dark); }
+
+    /* CONNECTOR */
+    .connector-wrap {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding-top: 60px;
+    }
+    .connector {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 6px;
+    }
+    .conn-label {
+      font-size: .75rem;
+      font-weight: 700;
+      color: var(--muted);
+      letter-spacing: .5px;
+      text-transform: uppercase;
+    }
+    .conn-line {
+      width: 2px;
+      height: 50px;
+      background: linear-gradient(to bottom, var(--accent), var(--blue));
+      border-radius: 2px;
+    }
+    .conn-arrow { font-size: 1.1rem; color: var(--blue); }
+
+    /* ENUM LEGEND */
+    .legend-wrap {
+      max-width: 860px;
+      margin: 48px auto 0;
+    }
+    .legend-title {
+      font-size: .82rem;
+      font-weight: 800;
+      color: var(--muted);
+      text-transform: uppercase;
+      letter-spacing: .6px;
+      margin-bottom: 16px;
+    }
+    .legend-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+      gap: 14px;
+    }
+    .legend-card {
+      background: var(--white);
+      border-radius: 10px;
+      padding: 14px 18px;
+      box-shadow: 0 2px 10px rgba(37,52,63,.07);
+    }
+    .legend-card h4 {
+      font-family: 'Courier New', monospace;
+      font-size: .82rem;
+      color: var(--accent);
+      font-weight: 900;
+      margin-bottom: 8px;
+    }
+    .enum-vals { display: flex; flex-wrap: wrap; gap: 6px; }
+    .enum-val {
+      font-size: .75rem;
+      padding: 3px 9px;
+      background: var(--bg);
+      border-radius: 4px;
+      font-family: 'Courier New', monospace;
+      color: var(--dark);
+      font-weight: 700;
+    }
+
+    /* SUPABASE NOTE */
+    .note-bar {
+      max-width: 860px;
+      margin: 32px auto 0;
+      background: var(--dark);
+      color: var(--mid);
+      border-radius: 10px;
+      padding: 16px 22px;
+      font-size: .82rem;
+      line-height: 1.6;
+    }
+    .note-bar strong { color: var(--accent); }
+    .note-bar code {
+      background: rgba(255,255,255,.08);
+      padding: 2px 7px;
+      border-radius: 4px;
+      font-family: 'Courier New', monospace;
+      font-size: .8rem;
+    }
+  </style>
+</head>
+<body>
+
+  <p class="page-title">PHONEKOM — Schemat bazy danych</p>
+  <p class="page-sub">Supabase PostgreSQL · 2 tabele · gotowy do wdrożenia</p>
+
+  <div class="schema-wrap">
+
+    <!-- TABLE: leads -->
+    <div class="db-table">
+      <div class="db-table-header">
+        <span class="tbl-icon">📋</span>
+        <span class="tbl-name">leads</span>
+        <span class="tbl-desc">Zgłoszenia klientów</span>
+      </div>
+      <div class="db-rows">
+        <div class="db-row">
+          <span class="row-icon">🔑</span>
+          <span class="col-name pk">id</span>
+          <span class="col-type">uuid</span>
+          <span class="col-tag tag-pk">PK</span>
+        </div>
+        <div class="db-row">
+          <span class="row-icon"></span>
+          <span class="col-name">type</span>
+          <span class="col-type">enum</span>
+          <span class="col-tag tag-req">wymagane</span>
+        </div>
+        <div class="db-row">
+          <span class="row-icon"></span>
+          <span class="col-name">model</span>
+          <span class="col-type">varchar</span>
+          <span class="col-tag tag-req">wymagane</span>
+        </div>
+        <div class="db-row">
+          <span class="row-icon"></span>
+          <span class="col-name">stan</span>
+          <span class="col-type">enum</span>
+          <span class="col-tag tag-null">nullable</span>
+        </div>
+        <div class="db-row">
+          <span class="row-icon"></span>
+          <span class="col-name">name</span>
+          <span class="col-type">varchar</span>
+          <span class="col-tag tag-req">wymagane</span>
+        </div>
+        <div class="db-row">
+          <span class="row-icon"></span>
+          <span class="col-name">phone</span>
+          <span class="col-type">varchar</span>
+          <span class="col-tag tag-req">wymagane</span>
+        </div>
+        <div class="db-row">
+          <span class="row-icon"></span>
+          <span class="col-name">email</span>
+          <span class="col-type">varchar</span>
+          <span class="col-tag tag-null">nullable</span>
+        </div>
+        <div class="db-row">
+          <span class="row-icon"></span>
+          <span class="col-name">status</span>
+          <span class="col-type">enum</span>
+          <span class="col-tag tag-req">wymagane</span>
+        </div>
+        <div class="db-row">
+          <span class="row-icon"></span>
+          <span class="col-name">notes</span>
+          <span class="col-type">text</span>
+          <span class="col-tag tag-null">nullable</span>
+        </div>
+        <div class="db-row">
+          <span class="row-icon"></span>
+          <span class="col-name">created_at</span>
+          <span class="col-type">timestamptz</span>
+          <span class="col-tag tag-req">auto</span>
+        </div>
+        <div class="db-row">
+          <span class="row-icon"></span>
+          <span class="col-name">updated_at</span>
+          <span class="col-type">timestamptz</span>
+          <span class="col-tag tag-req">auto</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- CONNECTOR -->
+    <div class="connector-wrap">
+      <div class="connector">
+        <span class="conn-label">1 : N</span>
+        <div class="conn-line"></div>
+        <span class="conn-arrow">▼</span>
+      </div>
+    </div>
+
+    <!-- TABLE: status_logs -->
+    <div class="db-table">
+      <div class="db-table-header">
+        <span class="tbl-icon">📜</span>
+        <span class="tbl-name">status_logs</span>
+        <span class="tbl-desc">Historia zmian statusu</span>
+      </div>
+      <div class="db-rows">
+        <div class="db-row">
+          <span class="row-icon">🔑</span>
+          <span class="col-name pk">id</span>
+          <span class="col-type">uuid</span>
+          <span class="col-tag tag-pk">PK</span>
+        </div>
+        <div class="db-row">
+          <span class="row-icon">🔗</span>
+          <span class="col-name fk">lead_id</span>
+          <span class="col-type">uuid</span>
+          <span class="col-tag tag-fk">FK</span>
+        </div>
+        <div class="db-row">
+          <span class="row-icon"></span>
+          <span class="col-name">from_status</span>
+          <span class="col-type">enum</span>
+          <span class="col-tag tag-null">nullable</span>
+        </div>
+        <div class="db-row">
+          <span class="row-icon"></span>
+          <span class="col-name">to_status</span>
+          <span class="col-type">enum</span>
+          <span class="col-tag tag-req">wymagane</span>
+        </div>
+        <div class="db-row">
+          <span class="row-icon"></span>
+          <span class="col-name">changed_at</span>
+          <span class="col-type">timestamptz</span>
+          <span class="col-tag tag-req">auto</span>
+        </div>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- ENUM LEGEND -->
+  <div class="legend-wrap">
+    <p class="legend-title">Wartości ENUM</p>
+    <div class="legend-grid">
+      <div class="legend-card">
+        <h4>type</h4>
+        <div class="enum-vals">
+          <span class="enum-val">sell</span>
+          <span class="enum-val">buy</span>
+        </div>
+      </div>
+      <div class="legend-card">
+        <h4>stan</h4>
+        <div class="enum-vals">
+          <span class="enum-val">jak_nowy</span>
+          <span class="enum-val">dobry</span>
+          <span class="enum-val">uszkodzony</span>
+        </div>
+      </div>
+      <div class="legend-card">
+        <h4>status</h4>
+        <div class="enum-vals">
+          <span class="enum-val">new</span>
+          <span class="enum-val">contacted</span>
+          <span class="enum-val">offer_sent</span>
+          <span class="enum-val">completed</span>
+          <span class="enum-val">rejected</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+
+</body>
+</html>

@@ -1,0 +1,388 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>PHONEKOM — Skup i Sprzedaż iPhone'ów</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="https://unpkg.com/lucide@latest/dist/umd/lucide.min.js"></script>
+</head>
+<body>
+
+  <!-- NAVBAR -->
+  <nav class="navbar">
+    <div class="container nav-inner">
+      <a href="#" class="logo">PHONEKOM<span class="dot">.</span></a>
+      <ul class="nav-links" id="nav-links">
+        <li><a href="#formularz">Wycena</a></li>
+        <li><a href="#jak-dziala">Jak to działa</a></li>
+        <li><a href="#przygotowanie">Przygotowanie</a></li>
+        <li><a href="#o-nas">O nas</a></li>
+        <li><a href="#faq">FAQ</a></li>
+        <li><a href="#kontakt">Kontakt</a></li>
+      </ul>
+      <button class="hamburger" id="hamburger" aria-label="Menu">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </nav>
+
+  <!-- HERO -->
+  <section class="hero">
+    <div class="container hero-inner">
+      <div class="hero-text">
+
+        <!-- DECO -->
+        <div class="hero-deco" aria-hidden="true">
+          <svg width="580" height="420" viewBox="0 0 580 420" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <defs>
+              <radialGradient id="glow1" cx="40%" cy="45%" r="50%">
+                <stop offset="0%" stop-color="#F97316" stop-opacity="0.18"/>
+                <stop offset="100%" stop-color="#F97316" stop-opacity="0"/>
+              </radialGradient>
+            </defs>
+            <!-- glow spot -->
+            <ellipse cx="220" cy="185" rx="230" ry="185" fill="url(#glow1)"/>
+            <!-- large ring -->
+            <circle cx="190" cy="190" r="260" stroke="#F97316" stroke-width="0.8" opacity="0.1"/>
+            <!-- medium ring -->
+            <circle cx="370" cy="75"  r="130" stroke="#F97316" stroke-width="0.8" opacity="0.08"/>
+            <!-- small ring bottom-left -->
+            <circle cx="60"  cy="345" r="72"  stroke="#F97316" stroke-width="1"   opacity="0.13"/>
+            <!-- arc fragment top-right -->
+            <path d="M480 20 A110 110 0 0 1 560 110" stroke="#F97316" stroke-width="1" opacity="0.18" stroke-linecap="round"/>
+            <!-- plus top-right -->
+            <line x1="510" y1="195" x2="532" y2="195" stroke="#F97316" stroke-width="1.5" opacity="0.4" stroke-linecap="round"/>
+            <line x1="521" y1="184" x2="521" y2="206" stroke="#F97316" stroke-width="1.5" opacity="0.4" stroke-linecap="round"/>
+            <!-- plus small bottom -->
+            <line x1="130" y1="388" x2="144" y2="388" stroke="#F97316" stroke-width="1.2" opacity="0.3" stroke-linecap="round"/>
+            <line x1="137" y1="381" x2="137" y2="395" stroke="#F97316" stroke-width="1.2" opacity="0.3" stroke-linecap="round"/>
+            <!-- dots -->
+            <circle cx="455" cy="48"  r="3" fill="#F97316" opacity="0.55"/>
+            <circle cx="488" cy="72"  r="2" fill="#F97316" opacity="0.35"/>
+            <circle cx="42"  cy="145" r="2.5" fill="#F97316" opacity="0.4"/>
+            <circle cx="335" cy="365" r="2" fill="#F97316" opacity="0.3"/>
+            <!-- horizontal accent line under glow -->
+            <line x1="0" y1="320" x2="90" y2="320" stroke="#F97316" stroke-width="0.8" opacity="0.15" stroke-linecap="round"/>
+          </svg>
+        </div>
+
+        <h1>Skup i sprzedaż<br><span class="accent">iPhone'ów</span><br>w Lublinie</h1>
+        <p>Szybka wycena, uczciwa cena, gotówka od ręki.<br>Kupujemy każdy model — działający i uszkodzony.</p>
+        <div class="badges">
+          <span class="badge"><i data-lucide="clock"></i> Wycena w 24h</span>
+          <span class="badge"><i data-lucide="shield-check"></i> Uczciwe ceny</span>
+          <span class="badge"><i data-lucide="banknote"></i> Gotówka od ręki</span>
+        </div>
+      </div>
+
+      <div class="form-wrap" id="formularz">
+        <div class="form-card" id="form-card">
+
+          <!-- TOGGLE -->
+          <div class="form-toggle">
+            <button class="toggle-btn active" id="btn-sell">CHCĘ SPRZEDAĆ</button>
+            <button class="toggle-btn" id="btn-buy">CHCĘ KUPIĆ</button>
+          </div>
+
+          <!-- FORM -->
+          <form id="main-form" novalidate>
+            <p class="form-subtitle" id="form-subtitle">
+              Podaj model i dane — oddzwonimy z wyceną.
+            </p>
+
+            <div class="form-group">
+              <label for="model">Model iPhone'a</label>
+              <select id="model" name="model" required>
+                <option value="">— wybierz model —</option>
+                <optgroup label="iPhone 15">
+                  <option>iPhone 15</option>
+                  <option>iPhone 15 Plus</option>
+                  <option>iPhone 15 Pro</option>
+                  <option>iPhone 15 Pro Max</option>
+                </optgroup>
+                <optgroup label="iPhone 14">
+                  <option>iPhone 14</option>
+                  <option>iPhone 14 Plus</option>
+                  <option>iPhone 14 Pro</option>
+                  <option>iPhone 14 Pro Max</option>
+                </optgroup>
+                <optgroup label="iPhone 13">
+                  <option>iPhone 13</option>
+                  <option>iPhone 13 Mini</option>
+                  <option>iPhone 13 Pro</option>
+                  <option>iPhone 13 Pro Max</option>
+                </optgroup>
+                <optgroup label="iPhone 12">
+                  <option>iPhone 12</option>
+                  <option>iPhone 12 Mini</option>
+                  <option>iPhone 12 Pro</option>
+                  <option>iPhone 12 Pro Max</option>
+                </optgroup>
+                <optgroup label="iPhone 11">
+                  <option>iPhone 11</option>
+                  <option>iPhone 11 Pro</option>
+                  <option>iPhone 11 Pro Max</option>
+                </optgroup>
+                <optgroup label="Starsze modele">
+                  <option>iPhone XS</option>
+                  <option>iPhone XS Max</option>
+                  <option>iPhone XR</option>
+                  <option>iPhone X</option>
+                  <option>iPhone SE (3. gen)</option>
+                  <option>iPhone SE (2. gen)</option>
+                  <option>iPhone 8</option>
+                  <option>iPhone 8 Plus</option>
+                </optgroup>
+              </select>
+            </div>
+
+            <!-- Tylko przy SPRZEDAŻ -->
+            <div class="form-group sell-only" id="stan-group">
+              <label>Stan telefonu</label>
+              <div class="radio-group">
+                <label class="radio-pill">
+                  <input type="radio" name="stan" value="jak_nowy"> Jak nowy
+                </label>
+                <label class="radio-pill">
+                  <input type="radio" name="stan" value="dobry"> Dobry
+                </label>
+                <label class="radio-pill">
+                  <input type="radio" name="stan" value="uszkodzony"> Uszkodzony
+                </label>
+              </div>
+            </div>
+
+            <div class="form-group">
+              <label for="name">Imię i nazwisko</label>
+              <input type="text" id="name" name="name" placeholder="Jan Kowalski" required>
+            </div>
+
+            <div class="form-group">
+              <label for="phone">Numer telefonu</label>
+              <input type="tel" id="phone" name="phone" placeholder="500 000 000" required>
+            </div>
+
+            <div class="form-group">
+              <label for="email">Email <span class="opt">(opcjonalnie)</span></label>
+              <input type="email" id="email" name="email" placeholder="jan@email.com">
+            </div>
+
+            <button type="submit" class="submit-btn" id="submit-btn">
+              Wyślij zgłoszenie
+            </button>
+          </form>
+
+          <!-- SUCCESS -->
+          <div class="success-state hidden" id="success-state">
+            <div class="success-icon"><i data-lucide="check"></i></div>
+            <h3>Zgłoszenie przyjęte!</h3>
+            <p>Oddzwonimy do Ciebie w ciągu <strong>24 godzin</strong>.</p>
+            <button class="reset-btn" id="reset-btn">Wyślij kolejne zgłoszenie</button>
+          </div>
+
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- JAK TO DZIAŁA -->
+  <section class="steps-section" id="jak-dziala">
+    <div class="container">
+      <h2 class="section-title">Jak to działa?</h2>
+      <div class="steps-grid">
+        <div class="step-card">
+          <div class="step-num">1</div>
+          <h3>Wypełnij formularz</h3>
+          <p>Wybierz model telefonu i zostaw dane kontaktowe. Zajmie Ci to 30 sekund.</p>
+        </div>
+        <div class="step-card">
+          <div class="step-num">2</div>
+          <h3>Oddzwaniamy</h3>
+          <p>Skontaktujemy się w ciągu 24h z wyceną lub informacją o dostępności.</p>
+        </div>
+        <div class="step-card">
+          <div class="step-num">3</div>
+          <h3>Transakcja</h3>
+          <p>Spotkanie, weryfikacja telefonu i gotówka od ręki. Szybko i uczciwie.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- TRUST STRIP -->
+  <div class="trust-strip">
+    <div class="container trust-grid">
+      <div class="trust-item">
+        <span class="trust-ico"><i data-lucide="handshake"></i></span>
+        <div>
+          <strong>Bez zobowiązań</strong>
+          <p>Wycena jest darmowa — możesz odmówić</p>
+        </div>
+      </div>
+      <div class="trust-item">
+        <span class="trust-ico"><i data-lucide="banknote"></i></span>
+        <div>
+          <strong>Gotówka od ręki</strong>
+          <p>Płacimy w momencie odbioru telefonu</p>
+        </div>
+      </div>
+      <div class="trust-item">
+        <span class="trust-ico"><i data-lucide="shield-check"></i></span>
+        <div>
+          <strong>Bezpieczna transakcja</strong>
+          <p>Każdy telefon weryfikujemy na miejscu</p>
+        </div>
+      </div>
+      <div class="trust-item">
+        <span class="trust-ico"><i data-lucide="map-pin"></i></span>
+        <div>
+          <strong>Lokalna firma</strong>
+          <p>Działamy w Lublinie — spotkajmy się!</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- PRZYGOTOWANIE -->
+  <section class="prep-section" id="przygotowanie">
+    <div class="container">
+      <h2 class="section-title">Jak przygotować iPhone do sprzedaży?</h2>
+      <p class="section-sub">Wykonaj te 6 kroków przed spotkaniem — zajmie Ci to kilka minut i zapewni płynną transakcję.</p>
+      <div class="prep-grid">
+        <div class="prep-card">
+          <div class="prep-num">1</div>
+          <div class="prep-icon"><i data-lucide="cloud"></i></div>
+          <h3>Kopia zapasowa</h3>
+          <p>Zrób kopię zapasową danych przez iCloud lub iTunes, żeby nie stracić zdjęć i kontaktów.</p>
+        </div>
+        <div class="prep-card">
+          <div class="prep-num">2</div>
+          <div class="prep-icon"><i data-lucide="key"></i></div>
+          <h3>Wyloguj z Apple ID</h3>
+          <p>Wejdź w Ustawienia → [Twoje imię] → Wyloguj się. Bez tego telefon będzie zablokowany.</p>
+        </div>
+        <div class="prep-card">
+          <div class="prep-num">3</div>
+          <div class="prep-icon"><i data-lucide="credit-card"></i></div>
+          <h3>Wyjmij kartę SIM</h3>
+          <p>Użyj szpilki do wyjęcia tacki z kartą SIM — nie zapomnij jej zabrać ze sobą.</p>
+        </div>
+        <div class="prep-card">
+          <div class="prep-num">4</div>
+          <div class="prep-icon"><i data-lucide="rotate-ccw"></i></div>
+          <h3>Reset fabryczny</h3>
+          <p>Idź do Ustawienia → Ogólne → Przenieś lub zresetuj iPhone → Wymaż całą zawartość.</p>
+        </div>
+        <div class="prep-card">
+          <div class="prep-num">5</div>
+          <div class="prep-icon"><i data-lucide="sparkles"></i></div>
+          <h3>Wyczyść telefon</h3>
+          <p>Oczyść ekran i obudowę z odcisków palców i zabrudzeń — dobry wygląd = lepsza cena.</p>
+        </div>
+        <div class="prep-card">
+          <div class="prep-num">6</div>
+          <div class="prep-icon"><i data-lucide="handshake"></i></div>
+          <h3>Spotkaj się z nami</h3>
+          <p>Przynieś telefon na umówione spotkanie w Lublinie. Gotówka wypłacana od ręki!</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- O NAS -->
+  <section class="about-section" id="o-nas">
+    <div class="container about-inner">
+      <div class="about-text">
+        <h2>O nas</h2>
+        <p>PHONEKOM to lokalny komis telefonów używanych działający w Lublinie. Od lat skupujemy i sprzedajemy iPhone'y, oferując uczciwe ceny — zarówno sprzedającym, jak i kupującym.</p>
+        <p>Każdy telefon jest dokładnie weryfikowany: sprawdzamy listę skradzionych, stan baterii i wszystkie podzespoły. Kupujesz z gwarancją i pewnością.</p>
+        <ul class="about-list">
+          <li>Ponad 500 zrealizowanych transakcji</li>
+          <li>Weryfikacja każdego urządzenia przed sprzedażą</li>
+          <li>Uczciwe, rynkowe ceny skupu</li>
+          <li>Gotówka lub przelew — Twój wybór</li>
+        </ul>
+      </div>
+      <div class="about-visual">
+        <div class="phone-icon"><i data-lucide="smartphone"></i></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FAQ -->
+  <section class="faq-section" id="faq">
+    <div class="container">
+      <h2 class="section-title">Najczęstsze pytania</h2>
+      <div class="faq-list">
+        <div class="faq-item">
+          <button class="faq-q">Jak przebiega sprzedaż iPhone'a? <i data-lucide="chevron-down" class="faq-arrow"></i></button>
+          <div class="faq-a">Wypełnij formularz na stronie lub zadzwoń. Umówimy się na spotkanie w Lublinie, sprawdzimy telefon i od razu zapłacimy gotówką lub przelewem. Cały proces trwa zwykle do 30 minut.</div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q">Czy kupujecie uszkodzone telefony? <i data-lucide="chevron-down" class="faq-arrow"></i></button>
+          <div class="faq-a">Tak! Skupujemy iPhone'y z pękniętym ekranem, uszkodzoną baterią czy innymi wadami. Cena jest odpowiednio niższa, ale zawsze uczciwa i rynkowa — bez kombinowania.</div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q">Ile trwa wycena? <i data-lucide="chevron-down" class="faq-arrow"></i></button>
+          <div class="faq-a">Oddzwaniamy z wyceną w ciągu 24 godzin od wypełnienia formularza. Na spotkaniu weryfikacja telefonu trwa kilka minut — nie zabieramy Ci czasu.</div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q">Czy muszę przynosić pudełko i akcesoria? <i data-lucide="chevron-down" class="faq-arrow"></i></button>
+          <div class="faq-a">Nie ma obowiązku, ale oryginalne pudełko, ładowarka i słuchawki mogą podwyższyć cenę skupu — szczególnie przy nowszych modelach. Warto zabrać jeśli masz.</div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q">Jakie formy płatności oferujecie? <i data-lucide="chevron-down" class="faq-arrow"></i></button>
+          <div class="faq-a">Płacimy gotówką lub przelewem natychmiastowym (BLIK / przelew bankowy) — do Twojego wyboru, od razu na spotkaniu.</div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q">Co jeśli nie zgodzę się z wyceną? <i data-lucide="chevron-down" class="faq-arrow"></i></button>
+          <div class="faq-a">Żadnego problemu — wycena jest całkowicie bezpłatna i bez zobowiązań. Możesz odmówić sprzedaży w dowolnym momencie, nie ponosisz żadnych kosztów.</div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q">Czy weryfikujecie kupowane telefony? <i data-lucide="chevron-down" class="faq-arrow"></i></button>
+          <div class="faq-a">Tak, każdy telefon dokładnie sprawdzamy: weryfikujemy numer IMEI na liście skradzionych urządzeń, sprawdzamy stan baterii, ekranu i wszystkich funkcji. Kupujesz z pewością.</div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q">Czy mogę sprzedać więcej niż jeden telefon? <i data-lucide="chevron-down" class="faq-arrow"></i></button>
+          <div class="faq-a">Oczywiście! Skupujemy wiele telefonów jednocześnie. Napisz w formularzu ile sztuk chcesz sprzedać, a my przygotujemy wycenę dla każdego urządzenia osobno.</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- KONTAKT -->
+  <section class="contact-section" id="kontakt">
+    <div class="container">
+      <h2 class="section-title">Kontakt</h2>
+      <div class="contact-grid">
+        <div class="contact-card">
+          <span class="contact-ico"><i data-lucide="phone"></i></span>
+          <p class="contact-label">Telefon</p>
+          <p class="contact-value">500 000 000</p>
+        </div>
+        <div class="contact-card">
+          <span class="contact-ico"><i data-lucide="mail"></i></span>
+          <p class="contact-label">Email</p>
+          <p class="contact-value">kontakt@phonekom.pl</p>
+        </div>
+        <div class="contact-card">
+          <span class="contact-ico"><i data-lucide="map-pin"></i></span>
+          <p class="contact-label">Lokalizacja</p>
+          <p class="contact-value">Lublin i okolice</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer class="footer">
+    <div class="container footer-inner">
+      <span class="logo">PHONEKOM<span class="dot">.</span></span>
+      <p>© 2025 PHONEKOM. Skup i sprzedaż iPhone'ów w Lublinie.</p>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
